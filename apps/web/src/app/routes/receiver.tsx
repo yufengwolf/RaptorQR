@@ -656,16 +656,16 @@ export function ReceiverPage() {
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    border: '2px dashed rgba(109,139,255,.7)',
-                    borderRadius: 10,
+                    border: '2px dashed rgba(167,139,250,.7)',
+                    borderRadius: 12,
                     pointerEvents: 'none',
                   }}
                 />
                 {/* Corner markers */}
-                <div style={{ position: 'absolute', top: 0, left: 0, width: 18, height: 18, borderTop: '3px solid #6d8bff', borderLeft: '3px solid #6d8bff', pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', top: 0, right: 0, width: 18, height: 18, borderTop: '3px solid #6d8bff', borderRight: '3px solid #6d8bff', pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', bottom: 0, left: 0, width: 18, height: 18, borderBottom: '3px solid #6d8bff', borderLeft: '3px solid #6d8bff', pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', bottom: 0, right: 0, width: 18, height: 18, borderBottom: '3px solid #6d8bff', borderRight: '3px solid #6d8bff', pointerEvents: 'none' }} />
+                <div style={{ position: 'absolute', top: 0, left: 0, width: 18, height: 18, borderTop: '3px solid var(--accent)', borderLeft: '3px solid var(--accent)', pointerEvents: 'none' }} />
+                <div style={{ position: 'absolute', top: 0, right: 0, width: 18, height: 18, borderTop: '3px solid var(--accent)', borderRight: '3px solid var(--accent)', pointerEvents: 'none' }} />
+                <div style={{ position: 'absolute', bottom: 0, left: 0, width: 18, height: 18, borderBottom: '3px solid var(--accent)', borderLeft: '3px solid var(--accent)', pointerEvents: 'none' }} />
+                <div style={{ position: 'absolute', bottom: 0, right: 0, width: 18, height: 18, borderBottom: '3px solid var(--accent)', borderRight: '3px solid var(--accent)', pointerEvents: 'none' }} />
               </div>
               <canvas ref={canvasRef} style={{ display: 'none' }} />
 

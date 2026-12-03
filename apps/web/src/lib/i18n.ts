@@ -26,6 +26,7 @@ const zh: Record<string, string> = {
   'rail.collapse': '收起侧栏',
   'rail.expand': '展开侧栏',
   'rail.open': '打开作品导航',
+  'theme.aria': '切换主题',
 
   // common
   'common.retry': '重试',
@@ -187,6 +188,7 @@ const en: Record<string, string> = {
   'rail.collapse': 'Collapse sidebar',
   'rail.expand': 'Expand sidebar',
   'rail.open': 'Open projects navigation',
+  'theme.aria': 'Toggle theme',
   'common.retry': 'Retry',
   'boot.preparing':
     'Preparing runtime assets for offline use. The app will open after the required WASM files are ready.',

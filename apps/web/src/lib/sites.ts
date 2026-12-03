@@ -10,6 +10,7 @@
  *   icon:    24×24 线性图标的内部路径
  */
 import type { Lang } from '@/lib/i18n';
+import { currentTheme } from '@/lib/theme';
 
 export const HOME_URL = 'https://yufeng-8x3.pages.dev/';
 
@@ -67,31 +68,10 @@ export const SITES: SiteLink[] = [
   },
 ];
 
-const THEME_KEY = 'yf-theme';
-
-/** 读取跨站传递的主题（本应用为深色界面，仅原样传递给其他站点）。 */
-function readRelayTheme(): 'dark' | 'light' {
-  if (typeof window === 'undefined') return 'dark';
-  try {
-    const urlTheme = new URLSearchParams(window.location.search).get('theme');
-    if (urlTheme === 'light' || urlTheme === 'dark') {
-      localStorage.setItem(THEME_KEY, urlTheme);
-      return urlTheme;
-    }
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // localStorage 不可用时退回默认深色
-  }
-  return 'dark';
-}
-
-export const relayTheme = readRelayTheme();
-
 /** 给跳转链接追加 lang/theme 参数，让目标站继承当前语言与主题。 */
 export function relayUrl(url: string, lang: Lang): string {
   const [base, ...hashParts] = url.split('#');
   const hash = hashParts.length ? '#' + hashParts.join('#') : '';
   const sep = base.indexOf('?') === -1 ? '?' : '&';
-  return `${base}${sep}lang=${lang}&theme=${relayTheme}${hash}`;
+  return `${base}${sep}lang=${lang}&theme=${currentTheme()}${hash}`;
 }
