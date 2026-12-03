@@ -21,6 +21,12 @@ const zh: Record<string, string> = {
   'app.nav.sender': '发送',
   'app.nav.receiver': '接收',
 
+  // 左侧作品导航
+  'rail.aria': '作品导航',
+  'rail.collapse': '收起侧栏',
+  'rail.expand': '展开侧栏',
+  'rail.open': '打开作品导航',
+
   // common
   'common.retry': '重试',
 
@@ -177,6 +183,10 @@ const zh: Record<string, string> = {
 const en: Record<string, string> = {
   'app.nav.sender': 'Sender',
   'app.nav.receiver': 'Receiver',
+  'rail.aria': 'Projects navigation',
+  'rail.collapse': 'Collapse sidebar',
+  'rail.expand': 'Expand sidebar',
+  'rail.open': 'Open projects navigation',
   'common.retry': 'Retry',
   'boot.preparing':
     'Preparing runtime assets for offline use. The app will open after the required WASM files are ready.',
@@ -334,6 +344,18 @@ try {
   if (stored === 'zh' || stored === 'en') current = stored;
 } catch {
   // localStorage may be unavailable (private mode); fall back to default.
+}
+// URL 参数优先：从其他站点跳转过来时通过 ?lang= 接力语言
+if (typeof window !== 'undefined') {
+  try {
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    if (urlLang === 'zh' || urlLang === 'en') {
+      current = urlLang;
+      localStorage.setItem(STORAGE_KEY, urlLang);
+    }
+  } catch {
+    // 忽略参数或存储异常
+  }
 }
 
 export function getLang(): Lang {

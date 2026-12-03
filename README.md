@@ -61,6 +61,7 @@ RaptorQR 使用 Rust 实现的 [`cberner/raptorq`](https://github.com/cberner/ra
 - ZXing WASM 二维码扫描，解码参数可配置
 - 并行二维码播放、实时 Canvas 渲染，以及可选的 GIF 导出
 - 可调二维码版本、ECC 等级、播放 FPS、扫描 FPS 与冗余开销
+- 左侧作品导航栏：桌面端可收起为图标、移动端为抽屉，内置御风主页与其他作品站入口（清单见 `apps/web/src/lib/sites.ts`，与 yufeng / qr-art 手动同步）；跨站跳转自动附带 `?lang=&theme=` 参数
 
 ## 常见问题
 
