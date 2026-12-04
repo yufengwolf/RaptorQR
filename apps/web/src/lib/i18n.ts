@@ -21,11 +21,6 @@ const zh: Record<string, string> = {
   'app.nav.sender': '发送',
   'app.nav.receiver': '接收',
 
-  // 左侧作品导航
-  'rail.aria': '作品导航',
-  'rail.collapse': '收起侧栏',
-  'rail.expand': '展开侧栏',
-  'rail.open': '打开作品导航',
   'theme.aria': '切换主题',
 
   // common
@@ -184,10 +179,6 @@ const zh: Record<string, string> = {
 const en: Record<string, string> = {
   'app.nav.sender': 'Sender',
   'app.nav.receiver': 'Receiver',
-  'rail.aria': 'Projects navigation',
-  'rail.collapse': 'Collapse sidebar',
-  'rail.expand': 'Expand sidebar',
-  'rail.open': 'Open projects navigation',
   'theme.aria': 'Toggle theme',
   'common.retry': 'Retry',
   'boot.preparing':

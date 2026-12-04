@@ -5,7 +5,6 @@ import { useState, useEffect } from 'preact/hooks';
 import { t, setLang, useLang } from '@/lib/i18n';
 import { SenderPage } from '@/app/routes/sender';
 import { ReceiverPage } from '@/app/routes/receiver';
-import { SiteRail } from '@/app/site_rail';
 import { readTheme, applyTheme, type Theme } from '@/lib/theme';
 
 type Tab = 'sender' | 'receiver';
@@ -279,84 +278,14 @@ body {
 [data-theme="dark"] .rq-theme .moon { display: none; }
 [data-theme="light"] .rq-theme .sun { display: none; }
 
-/* ── 左侧作品导航 ────────────────────────────────────────────────────── */
+/* ── 左侧作品导航：样式与内容由 yufeng 的 rail.css / rail.js 远程提供 ── */
+/* 仅保留 body 布局占位；rail.js 在 DOMContentLoaded 后注入侧栏 DOM，
+   并把汉堡按钮移入顶栏的 .rq-header 槽位。 */
 :root { --rail-w: 236px; }
 body { padding-left: var(--rail-w); transition: padding-left .28s ease; }
-body.rq-rail-collapsed { --rail-w: 74px; }
-
-.rq-rail {
-  position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
-  width: var(--rail-w);
-  display: flex; flex-direction: column; gap: 18px;
-  padding: 20px 14px 18px;
-  background: color-mix(in srgb, var(--bg) 84%, transparent);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border-right: 1px solid var(--border);
-  transition: width .28s ease, transform .28s ease;
-  overflow: hidden;
-}
-.rq-rail-brand {
-  display: flex; align-items: center; gap: 11px; padding: 2px 4px 0;
-  color: var(--text); text-decoration: none;
-  font-family: var(--font-display); font-weight: 800;
-  font-size: 12px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
-}
-.rq-rail-mark {
-  width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px 10px 10px 3px;
-  background: var(--grad); color: #0a0b0f; display: grid; place-items: center;
-  font-size: 15px; font-weight: 900;
-}
-.rq-rail-nav { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; overflow-x: hidden; }
-.rq-rail-item {
-  display: flex; align-items: center; gap: 11px; padding: 10px;
-  border-radius: 12px; border: 1px solid transparent;
-  color: var(--text-soft); font-size: 13.5px; text-decoration: none; white-space: nowrap;
-  transition: background .15s, color .15s, border-color .15s;
-}
-.rq-rail-item:hover { color: var(--text); background: var(--surface-hover); }
-.rq-rail-item.current { color: var(--text); background: var(--grad-soft); border-color: var(--border-2); }
-.rq-rail-icon { flex: 0 0 18px; width: 18px; height: 18px; display: grid; place-items: center; }
-.rq-rail-icon svg { width: 18px; height: 18px; }
-.rq-rail-label { overflow: hidden; text-overflow: ellipsis; }
-.rq-rail-ext { margin-left: auto; display: inline-flex; color: var(--faint); }
-.rq-rail-ext svg { width: 13px; height: 13px; }
-.rq-rail-dot { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(167,139,250,.22); }
-.rq-rail-collapse {
-  margin-top: auto; display: flex; align-items: center; gap: 9px;
-  padding: 9px 10px; border-radius: 12px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--text-soft);
-  font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
-}
-.rq-rail-collapse:hover { color: var(--text); border-color: var(--border-2); background: var(--surface-hover); }
-.rq-rail-collapse svg { flex: 0 0 15px; width: 15px; height: 15px; transition: transform .28s; }
-
-body.rq-rail-collapsed .rq-rail-item { justify-content: center; padding-left: 0; padding-right: 0; }
-body.rq-rail-collapsed .rq-rail-brand { justify-content: center; }
-body.rq-rail-collapsed .rq-rail-label,
-body.rq-rail-collapsed .rq-rail-ext { opacity: 0; width: 0; margin-left: 0; pointer-events: none; }
-body.rq-rail-collapsed .rq-rail-collapse { justify-content: center; }
-body.rq-rail-collapsed .rq-rail-collapse svg { transform: rotate(180deg); }
-
-.rq-menu {
-  display: none; width: 36px; height: 36px; flex: 0 0 auto;
-  place-items: center; border-radius: 10px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--text-soft); cursor: pointer;
-}
-.rq-menu:hover { color: var(--text); border-color: var(--border-2); }
-.rq-menu svg { width: 18px; height: 18px; }
-.rq-rail-scrim { position: fixed; inset: 0; z-index: 35; background: rgba(4, 6, 12, .55); }
-
+body.rail-collapsed { --rail-w: 74px; }
 @media (max-width: 860px) {
-  body, body.rq-rail-collapsed { padding-left: 0; }
-  .rq-rail { width: 260px; transform: translateX(-100%); box-shadow: var(--shadow); }
-  body.rq-rail-open .rq-rail { transform: translateX(0); }
-  body.rq-rail-open { overflow: hidden; }
-  body.rq-rail-collapsed .rq-rail-item { justify-content: flex-start; padding: 10px; }
-  body.rq-rail-collapsed .rq-rail-brand { justify-content: flex-start; }
-  body.rq-rail-collapsed .rq-rail-label,
-  body.rq-rail-collapsed .rq-rail-ext { opacity: 1; width: auto; pointer-events: auto; }
-  .rq-rail-collapse { display: none; }
-  .rq-menu { display: grid; }
+  body, body.rail-collapsed { padding-left: 0; }
 }
 @media (max-width: 640px) {
   .rq-header { flex-wrap: wrap; gap: 10px; padding: 12px 16px; height: auto; }
@@ -366,7 +295,6 @@ body.rq-rail-collapsed .rq-rail-collapse svg { transform: rotate(180deg); }
 
 export function App() {
   const [tab, setTab] = useState<Tab>(getTabFromHash);
-  const [railOpen, setRailOpen] = useState(false);
   const [theme, setThemeState] = useState<Theme>(() => readTheme());
   const lang = useLang();
 
@@ -393,18 +321,9 @@ export function App() {
     <>
       <style>{GLOBAL_CSS}</style>
       <div className="rq-shell">
-        <SiteRail open={railOpen} onClose={() => setRailOpen(false)} />
         <header className="rq-header">
-          <button
-            className="rq-menu"
-            type="button"
-            aria-label={t('rail.open')}
-            onClick={() => setRailOpen(true)}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
+          {/* 汉堡按钮由远程 rail.js 注入到本槽位（SPA 顶栏晚于 DOMContentLoaded 渲染时自动延迟挂载） */}
+          <div className="home-actions" />
           <span className="rq-logo">◈ RaptorQR</span>
           <nav className="rq-tabs">
             <button
